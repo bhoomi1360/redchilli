@@ -1,0 +1,152 @@
+.card {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 12px 40px rgba(220, 38, 38, 0.15);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+}
+
+.imageOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+  pointer-events: none;
+}
+
+.priceBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--red-600);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-red);
+  z-index: 2;
+}
+
+.content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.description {
+  color: var(--gray-400);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--red-500);
+}
+
+.priceSymbol {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: var(--red-600);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.addButton:hover {
+  background: var(--red-700);
+  box-shadow: var(--shadow-red);
+  transform: scale(1.05);
+}
+
+.addButton:active {
+  transform: scale(0.97);
+}
+
+.addedButton {
+  background: var(--gray-700);
+}
+
+.addedButton:hover {
+  background: var(--gray-600);
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .imageWrapper {
+    height: 170px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .cardFooter {
+    padding: 0 16px 16px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .addButton {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,242 @@
+.contactPage {
+  padding: 40px 0 100px;
+  background: var(--gradient-dark);
+  min-height: 100vh;
+}
+
+.contactContainer {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Contact Cards */
+.contactCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.contactCard {
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  transition: var(--transition-base);
+}
+
+.contactCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 38, 38, 0.2);
+  box-shadow: 0 12px 40px rgba(220, 38, 38, 0.1);
+}
+
+.contactCardIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: var(--transition-base);
+}
+
+.contactCard:hover .contactCardIcon {
+  background: var(--red-600);
+  box-shadow: var(--shadow-red);
+}
+
+.contactCardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.contactCardText {
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Map + Form Grid */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* Map Section */
+.mapSection {
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.mapWrapper {
+  width: 100%;
+  height: 350px;
+}
+
+.mapWrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(30%) contrast(1.1);
+}
+
+.mapActions {
+  padding: 20px 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.directionsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--red-600);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: var(--transition-base);
+  border: none;
+  cursor: pointer;
+}
+
+.directionsBtn:hover {
+  background: var(--red-700);
+  box-shadow: var(--shadow-red);
+  transform: translateY(-2px);
+}
+
+.callBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 1.5px solid var(--gray-600);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+
+.callBtn:hover {
+  border-color: var(--red-600);
+  color: var(--red-500);
+}
+
+/* Contact Form */
+.formSection {
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+}
+
+.formTitle {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.formGroup {
+  margin-bottom: 18px;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-300);
+  margin-bottom: 8px;
+}
+
+.formInput {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--gray-800);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-size: 0.95rem;
+  transition: var(--transition-base);
+  outline: none;
+}
+
+.formInput:focus {
+  border-color: var(--red-600);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.formInput::placeholder {
+  color: var(--gray-600);
+}
+
+.formTextarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.formSubmitBtn {
+  width: 100%;
+  padding: 14px 32px;
+  background: var(--red-600);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+  margin-top: 8px;
+}
+
+.formSubmitBtn:hover {
+  background: var(--red-700);
+  box-shadow: var(--shadow-red);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactCards {
+    grid-template-columns: 1fr;
+  }
+
+  .formSection {
+    padding: 24px;
+  }
+
+  .mapActions {
+    flex-direction: column;
+  }
+
+  .directionsBtn,
+  .callBtn {
+    justify-content: center;
+  }
+}

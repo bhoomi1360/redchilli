@@ -1,0 +1,338 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--gray-950);
+}
+
+.heroBg {
+  position: absolute;
+  top: 50%;
+  right: -10%;
+  transform: translateY(-50%) rotate(3deg);
+  width: 60%;
+  height: 80vh;
+  z-index: 0;
+  border: 4px solid var(--black);
+  box-shadow: -15px 15px 0 var(--red-500);
+  border-radius: 20px;
+  overflow: hidden;
+  display: none; /* Hide on mobile by default */
+}
+
+@media (min-width: 1024px) {
+  .heroBg {
+    display: block;
+  }
+}
+
+.heroImage {
+  object-fit: cover;
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 24px;
+  margin-top: -10vh;
+}
+
+.heroChilli {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  transform: rotate(-15deg);
+  filter: drop-shadow(4px 4px 0px var(--red-700));
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0px var(--black);
+  position: relative;
+}
+
+.heroTitleRed {
+  color: var(--red-500);
+  display: inline-block;
+}
+
+.heroTagline {
+  font-family: var(--font-handwriting);
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 40px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.heroCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--red-500);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: 3px solid var(--black);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 8px 8px 0px var(--black);
+}
+
+.heroCta:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 4px 4px 0px var(--black);
+  background: var(--red-600);
+}
+
+.heroScroll {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  z-index: 2;
+  color: var(--gray-400);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroScrollIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gray-400);
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+/* Specialties */
+.specialties {
+  padding: var(--section-padding);
+  background: var(--gradient-dark);
+}
+
+.specialtiesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.specialtyCard {
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  text-align: center;
+  transition: var(--transition-base);
+  cursor: default;
+}
+
+.specialtyCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 12px 40px rgba(220, 38, 38, 0.12);
+}
+
+.specialtyIcon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.specialtyName {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.specialtyDesc {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+/* Why Choose Us */
+.whyUs {
+  padding: var(--section-padding);
+  background: var(--black);
+}
+
+.whyUsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.whyCard {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  transition: var(--transition-base);
+  overflow: hidden;
+}
+
+.whyCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-red);
+  opacity: 0;
+  transition: var(--transition-base);
+}
+
+.whyCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.whyCard:hover::before {
+  opacity: 1;
+}
+
+.whyIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  transition: var(--transition-base);
+}
+
+.whyCard:hover .whyIcon {
+  background: var(--red-600);
+  box-shadow: var(--shadow-red);
+}
+
+.whyTitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.whyDesc {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+/* Featured */
+.featured {
+  padding: var(--section-padding);
+  background: var(--gradient-dark);
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.viewAllWrapper {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  border: 2px solid var(--red-600);
+  color: var(--white);
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.viewAllBtn:hover {
+  background: var(--red-600);
+  box-shadow: var(--shadow-red);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .specialtiesGrid,
+  .whyUsGrid,
+  .featuredGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 2.8rem;
+  }
+
+  .heroTagline {
+    font-size: 1.05rem;
+  }
+
+  .heroCta {
+    padding: 14px 32px;
+    font-size: 1rem;
+  }
+
+  .heroChilli {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .specialtiesGrid,
+  .whyUsGrid,
+  .featuredGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroTitle {
+    font-size: 2.2rem;
+  }
+}

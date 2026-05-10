@@ -1,0 +1,50 @@
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.subtitle {
+  font-family: var(--font-handwriting);
+  font-size: 1.8rem;
+  color: var(--red-500);
+  display: block;
+  margin-bottom: -15px;
+  transform: rotate(-3deg);
+  position: relative;
+  z-index: 2;
+  text-shadow: 2px 2px 0px var(--black);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--cream);
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0px var(--black);
+  line-height: 1;
+}
+
+.highlight {
+  color: var(--red-500);
+  position: relative;
+  display: inline-block;
+}
+
+.description {
+  max-width: 600px;
+  margin: 16px auto 0;
+  color: var(--gray-400);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  .subtitle {
+    font-size: 1.4rem;
+  }
+}

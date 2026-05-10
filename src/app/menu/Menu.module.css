@@ -1,0 +1,81 @@
+.menuPage {
+  padding: 40px 0 100px;
+  background: var(--gradient-dark);
+  min-height: 100vh;
+}
+
+.menuContainer {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Category Tabs */
+.categoryTabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.categoryTab {
+  padding: 10px 24px;
+  background: var(--gray-800);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.categoryTab:hover {
+  color: var(--white);
+  background: var(--gray-700);
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.categoryTab.active {
+  background: var(--red-600);
+  color: var(--white);
+  border-color: var(--red-600);
+  box-shadow: var(--shadow-red);
+}
+
+/* Menu Grid */
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 0;
+  color: var(--gray-500);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .menuGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .menuGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryTabs {
+    gap: 8px;
+  }
+
+  .categoryTab {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}
